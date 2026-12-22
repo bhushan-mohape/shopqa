@@ -116,6 +116,7 @@ _DB_REASONS = (
     ("password authentication failed", "AUTH_FAILED"),
     ("tenant or user not found", "UNKNOWN_DATABASE_USER"),
     ("could not translate host name", "HOST_NOT_FOUND"),
+    ("failed to resolve host", "HOST_NOT_FOUND"),
     ("name or service not known", "HOST_NOT_FOUND"),
     ("nodename nor servname", "HOST_NOT_FOUND"),
     ("timeout", "TIMEOUT"),
