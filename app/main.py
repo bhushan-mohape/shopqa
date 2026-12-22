@@ -112,7 +112,28 @@ def health():
     return {"status": "ok"}
 
 
-@app.get(f"{BASE}/ready", tags=["Health"], summary="Readiness check (database reachable)")
+_DB_REASONS = (
+    ("password authentication failed", "AUTH_FAILED"),
+    ("tenant or user not found", "UNKNOWN_DATABASE_USER"),
+    ("could not translate host name", "HOST_NOT_FOUND"),
+    ("name or service not known", "HOST_NOT_FOUND"),
+    ("nodename nor servname", "HOST_NOT_FOUND"),
+    ("timeout", "TIMEOUT"),
+    ("timed out", "TIMEOUT"),
+    ("connection refused", "CONNECTION_REFUSED"),
+    ("ssl", "SSL_ERROR"),
+    ("does not exist", "DATABASE_OR_TABLE_MISSING"),
+    ("max client connections", "TOO_MANY_CONNECTIONS"),
+)
+
+
+def _db_failure_reason(exc: Exception) -> str:
+    """A coarse, non-sensitive category for operators checking /ready."""
+    text_ = str(exc).lower()
+    return next((reason for needle, reason in _DB_REASONS if needle in text_), "OTHER")
+
+
+@app.get(f"{BASE}/ready",tags=["Health"], summary="Readiness check (database reachable)")
 def ready():
     try:
         with SessionLocal() as db:
@@ -122,9 +143,10 @@ def ready():
             "readiness_failed", exc_info=exc,
             extra={"event": "readiness_failed", "error_type": type(exc).__name__},
         )
-        # Only the error class is public (e.g. OperationalError) — never the message, which can name hosts.
+        # Only the error class and a coarse reason are public — never the message, which can name hosts.
         return JSONResponse(status_code=503, content={"status": "unavailable", "database": "unreachable",
-                                                      "error_type": type(exc).__name__})
+                                                      "error_type": type(exc).__name__,
+                                                      "reason": _db_failure_reason(exc)})
     return {"status": "ready", "database": "ok"}
 
 
