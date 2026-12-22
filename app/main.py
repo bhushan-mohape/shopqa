@@ -7,6 +7,7 @@ Everything is served under BASE_PATH (default /shopqa):
   /shopqa/health, /ready health checks
 """
 
+import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -72,8 +73,14 @@ async def request_context(request: Request, call_next):
     try:
         try:
             response = await call_next(request)
-        except Exception:
-            log_event("unhandled_error", 40, endpoint=request.url.path, error_code="INTERNAL_ERROR")
+        except Exception as exc:
+            # Full details go to the private server log only; the client gets a generic message.
+            logging.getLogger("shopqa").error(
+                "unhandled_error",
+                exc_info=exc,
+                extra={"event": "unhandled_error", "endpoint": request.url.path, "error_code": "INTERNAL_ERROR",
+                       "error_type": type(exc).__name__},
+            )
             response = JSONResponse(status_code=500, content=error_body(
                 "INTERNAL_ERROR", "Something went wrong on our side. Please try again."))
         response.headers["X-Correlation-ID"] = cid
@@ -110,8 +117,14 @@ def ready():
     try:
         with SessionLocal() as db:
             db.execute(text("SELECT 1"))
-    except Exception:
-        return JSONResponse(status_code=503, content={"status": "unavailable", "database": "unreachable"})
+    except Exception as exc:
+        logging.getLogger("shopqa").error(
+            "readiness_failed", exc_info=exc,
+            extra={"event": "readiness_failed", "error_type": type(exc).__name__},
+        )
+        # Only the error class is public (e.g. OperationalError) — never the message, which can name hosts.
+        return JSONResponse(status_code=503, content={"status": "unavailable", "database": "unreachable",
+                                                      "error_type": type(exc).__name__})
     return {"status": "ready", "database": "ok"}
 
 
