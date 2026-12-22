@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <div class="form-card">
+      <h1 id="register-heading">Create your account</h1>
+      <div id="register-alert" data-testid="register-alert"></div>
+      <form id="register-form" data-testid="register-form" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="register-first-name">First name</label>
+            <input id="register-first-name" name="first_name" autocomplete="given-name" required maxlength="50" data-testid="register-first-name">
+            <div class="field-error" data-error-for="first_name" id="register-first-name-error"></div>
+          </div>
+          <div class="field">
+            <label for="register-last-name">Last name</label>
+            <input id="register-last-name" name="last_name" autocomplete="family-name" required maxlength="50" data-testid="register-last-name">
+            <div class="field-error" data-error-for="last_name" id="register-last-name-error"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" name="email" autocomplete="email" required data-testid="register-email">
+          <div class="field-error" data-error-for="email" id="register-email-error"></div>
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" autocomplete="new-password" required aria-describedby="password-hint" data-testid="register-password">
+          <small id="password-hint" class="muted">At least 8 characters with uppercase, lowercase, a digit and a special character.</small>
+          <div class="field-error" data-error-for="password" id="register-password-error"></div>
+        </div>
+        <div class="field">
+          <label for="register-confirm-password">Confirm password</label>
+          <input type="password" id="register-confirm-password" name="confirm_password" autocomplete="new-password" required data-testid="register-confirm-password">
+          <div class="field-error" data-error-for="confirm_password" id="register-confirm-password-error"></div>
+        </div>
+        <div class="field">
+          <label class="check-row"><input type="checkbox" id="register-terms" name="accept_terms" data-testid="register-terms">
+            I accept the <a href="policies.html#terms" target="_blank">terms of use</a></label>
+          <div class="field-error" data-error-for="accept_terms" id="register-terms-error"></div>
+        </div>
+        <p class="muted">Use made-up details. Don't enter real personal information.</p>
+        <button type="submit" class="btn btn-block" id="register-button" data-testid="register-button">Create account</button>
+      </form>
+      <p>Already have an account? <a href="login.html" id="go-to-login">Log in</a></p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

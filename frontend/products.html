@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="products">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <h1 id="products-heading">Products</h1>
+    <div class="list-layout">
+      <form class="filters" id="filter-form" data-testid="filter-form" aria-labelledby="filters-heading" novalidate>
+        <h2 id="filters-heading">Filters</h2>
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" name="category" data-testid="filter-category"><option value="">All categories</option></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="filter-min-price">Min price (₹)</label>
+            <input type="number" id="filter-min-price" name="min_price" min="0" step="1" data-testid="filter-min-price">
+          </div>
+          <div class="field">
+            <label for="filter-max-price">Max price (₹)</label>
+            <input type="number" id="filter-max-price" name="max_price" min="0" step="1" data-testid="filter-max-price">
+          </div>
+        </div>
+        <div class="field-error" id="filter-price-error" data-error-for="min_price" data-testid="filter-price-error" role="alert"></div>
+        <fieldset class="field">
+          <legend><strong>Minimum rating</strong></legend>
+          <label class="check-row"><input type="radio" name="min_rating" value="" id="rating-any" checked data-testid="rating-any"> Any</label>
+          <label class="check-row"><input type="radio" name="min_rating" value="4" id="rating-4" data-testid="rating-4"> 4★ &amp; above</label>
+          <label class="check-row"><input type="radio" name="min_rating" value="4.5" id="rating-4-5" data-testid="rating-4-5"> 4.5★ &amp; above</label>
+        </fieldset>
+        <label class="check-row field"><input type="checkbox" name="in_stock" id="filter-in-stock" value="true" data-testid="filter-in-stock"> In stock only</label>
+        <button type="submit" class="btn btn-block" id="apply-filters-button" data-testid="apply-filters-button">Apply filters</button>
+        <button type="button" class="btn btn-secondary btn-block" id="clear-filters-button" data-testid="clear-filters-button">Clear filters</button>
+      </form>
+      <section aria-labelledby="products-heading">
+        <div class="toolbar">
+          <p id="result-summary" data-testid="result-summary" aria-live="polite"></p>
+          <div>
+            <label for="sort-select" class="hidden">Sort by</label>
+            <select id="sort-select" name="sort" data-testid="sort-select" aria-label="Sort by">
+              <option value="newest">Newest first</option>
+              <option value="price_asc">Price: low to high</option>
+              <option value="price_desc">Price: high to low</option>
+              <option value="rating_desc">Rating: high to low</option>
+              <option value="name_asc">Name: A to Z</option>
+            </select>
+            <label for="page-size-select" class="hidden">Items per page</label>
+            <select id="page-size-select" data-testid="page-size-select" aria-label="Items per page">
+              <option value="10">10 per page</option><option value="20">20 per page</option><option value="50">50 per page</option>
+            </select>
+          </div>
+        </div>
+        <div id="product-list" class="product-grid" data-testid="product-list"></div>
+        <nav class="pagination" id="pagination" data-testid="pagination" aria-label="Pagination"></nav>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

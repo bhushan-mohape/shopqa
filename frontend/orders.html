@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="orders">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <h1 id="orders-heading">My orders</h1>
+    <div class="toolbar">
+      <div>
+        <label for="order-status-filter">Filter by status</label>
+        <select id="order-status-filter" data-testid="order-status-filter">
+          <option value="">All orders</option>
+          <option value="PENDING">Pending</option><option value="CONFIRMED">Confirmed</option>
+          <option value="SHIPPED">Shipped</option><option value="DELIVERED">Delivered</option>
+          <option value="CANCELLED">Cancelled</option><option value="RETURN_REQUESTED">Return requested</option>
+          <option value="RETURNED">Returned</option>
+        </select>
+      </div>
+    </div>
+    <div id="orders-content" data-testid="orders-content"></div>
+    <nav class="pagination" id="orders-pagination" data-testid="orders-pagination" aria-label="Orders pagination"></nav>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

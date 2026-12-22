@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="profile">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <h1 id="profile-heading">My account</h1>
+    <div id="profile-alert" data-testid="profile-alert" aria-live="polite"></div>
+    <section class="card" aria-labelledby="profile-details-heading">
+      <h2 id="profile-details-heading">Profile</h2>
+      <form id="profile-form" data-testid="profile-form" novalidate>
+        <div class="grid-2">
+          <div class="field"><label for="profile-first-name">First name</label>
+            <input id="profile-first-name" name="first_name" maxlength="50" data-testid="profile-first-name">
+            <div class="field-error" data-error-for="first_name"></div></div>
+          <div class="field"><label for="profile-last-name">Last name</label>
+            <input id="profile-last-name" name="last_name" maxlength="50" data-testid="profile-last-name">
+            <div class="field-error" data-error-for="last_name"></div></div>
+        </div>
+        <div class="field"><label for="profile-email">Email</label>
+          <input id="profile-email" readonly data-testid="profile-email"></div>
+        <button type="submit" class="btn" id="save-profile-button" data-testid="save-profile-button">Save profile</button>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="addresses-heading">
+      <h2 id="addresses-heading">Shipping addresses</h2>
+      <div id="address-list" data-testid="address-list"></div>
+      <button type="button" class="btn btn-secondary" id="add-address-button" data-testid="add-address-button">Add new address</button>
+      <form id="address-form" class="hidden" data-testid="address-form" novalidate>
+        <h3 id="address-form-heading">Add address</h3>
+        <input type="hidden" name="id" id="address-id">
+        <div class="grid-2">
+          <div class="field"><label for="address-full-name">Full name</label>
+            <input id="address-full-name" name="full_name" maxlength="100" data-testid="address-full-name">
+            <div class="field-error" data-error-for="full_name"></div></div>
+          <div class="field"><label for="address-mobile">Mobile (10 digits)</label>
+            <input id="address-mobile" name="mobile" inputmode="numeric" maxlength="10" placeholder="9876543210" data-testid="address-mobile">
+            <div class="field-error" data-error-for="mobile"></div></div>
+        </div>
+        <div class="field"><label for="address-line1">Address line 1</label>
+          <input id="address-line1" name="line1" maxlength="200" data-testid="address-line1">
+          <div class="field-error" data-error-for="line1"></div></div>
+        <div class="field"><label for="address-line2">Address line 2 (optional)</label>
+          <input id="address-line2" name="line2" maxlength="200" data-testid="address-line2">
+          <div class="field-error" data-error-for="line2"></div></div>
+        <div class="grid-2">
+          <div class="field"><label for="address-city">City</label>
+            <input id="address-city" name="city" maxlength="80" data-testid="address-city">
+            <div class="field-error" data-error-for="city"></div></div>
+          <div class="field"><label for="address-state">State</label>
+            <select id="address-state" name="state" data-testid="address-state"></select>
+            <div class="field-error" data-error-for="state"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="address-postal-code">PIN code</label>
+            <input id="address-postal-code" name="postal_code" inputmode="numeric" maxlength="6" data-testid="address-postal-code">
+            <div class="field-error" data-error-for="postal_code"></div></div>
+          <div class="field"><label for="address-country">Country</label>
+            <input id="address-country" name="country" value="India" readonly data-testid="address-country">
+            <div class="field-error" data-error-for="country"></div></div>
+        </div>
+        <button type="submit" class="btn" id="save-address-button" data-testid="save-address-button">Save address</button>
+        <button type="button" class="btn btn-secondary" id="cancel-address-button" data-testid="cancel-address-button">Cancel</button>
+      </form>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <div class="form-card">
+      <h1 id="login-heading">Log in</h1>
+      <div id="login-alert" data-testid="login-alert"></div>
+      <form id="login-form" data-testid="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" required data-testid="login-email">
+          <div class="field-error" data-error-for="email" id="login-email-error"></div>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required data-testid="login-password">
+          <div class="field-error" data-error-for="password" id="login-password-error"></div>
+        </div>
+        <label class="check-row field"><input type="checkbox" id="show-password" data-testid="show-password"> Show password</label>
+        <button type="submit" class="btn btn-block" id="login-button" data-testid="login-button">Log in</button>
+      </form>
+      <p>New to ShopQA? <a href="register.html" id="go-to-register">Create an account</a></p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

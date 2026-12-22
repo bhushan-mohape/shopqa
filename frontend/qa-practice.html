@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA practice guide — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="qa-practice">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <h1 id="qa-practice-heading">QA practice guide</h1>
+    <p class="alert alert-info" id="mode-label" data-testid="mode-label">Mode: <strong>Normal</strong> — the store behaves according to its business rules.
+      Controlled-defect (sandbox) scenarios arrive in a later release.</p>
+
+    <section class="card" aria-labelledby="start-heading">
+      <h2 id="start-heading">Getting started</h2>
+      <ol>
+        <li><a href="register.html">Register</a> your own practice account. Use made-up details.</li>
+        <li>Add a shipping address from <a href="profile.html">My account</a>.</li>
+        <li>Browse <a href="products.html">products</a>, add items to the cart, apply a coupon and check out.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="api-heading">
+      <h2 id="api-heading">API testing</h2>
+      <p>Interactive documentation: <a href="docs" id="swagger-link" data-testid="swagger-link">Swagger UI</a> ·
+         <a href="redoc" id="redoc-link">ReDoc</a> · <a href="openapi.json" id="openapi-link">OpenAPI JSON</a></p>
+      <p>Base URL: <code id="api-base-url" data-testid="api-base-url"></code></p>
+      <ol>
+        <li><code>POST /auth/login</code> with your email and password. Copy <code>access_token</code> from the response.</li>
+        <li>Send it as <code>Authorization: Bearer &lt;token&gt;</code> on protected requests.</li>
+        <li><code>POST /orders</code> needs a unique <code>Idempotency-Key</code> header for each checkout attempt.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="payment-heading">
+      <h2 id="payment-heading">Simulated payment outcomes</h2>
+      <div class="table-wrap">
+        <table id="payment-outcomes-table" data-testid="payment-outcomes-table">
+          <thead><tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Card</td><td>Test card: SUCCESS</td><td>Order confirmed, payment Paid</td></tr>
+            <tr><td>Card</td><td>Test card: DECLINED</td><td>422 PAYMENT_DECLINED, no order, cart kept</td></tr>
+            <tr><td>Card</td><td>Test card: TIMEOUT</td><td>503 PAYMENT_TIMEOUT, no order, cart kept</td></tr>
+            <tr><td>Card</td><td>Test card: UNAVAILABLE</td><td>503 PAYMENT_UNAVAILABLE, no order, cart kept</td></tr>
+            <tr><td>UPI</td><td>success@shopqa · declined@shopqa · timeout@shopqa · unavailable@shopqa</td><td>Same as the card outcomes</td></tr>
+            <tr><td>Cash on delivery</td><td>—</td><td>Order confirmed, payment Pending until delivery</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Business rules worth testing</h2>
+      <ul>
+        <li>Quantity per item: whole numbers 1–10 and never more than stock.</li>
+        <li>Minimum order ₹200 before coupon · shipping ₹99, free from ₹999 after coupon · fictional 18% tax.</li>
+        <li>Coupons: SAVE10, FLAT200, FREESHIP (valid), EXPIRED10 (always rejected), WELCOME5 (inactive).</li>
+        <li>Worked example: ₹1,500 subtotal + SAVE10 → ₹150 off, ₹1,350 net, ₹243 tax, free shipping, total ₹1,593.</li>
+        <li>Orders can be cancelled only while Pending or Confirmed.</li>
+        <li>Login is locked for 15 minutes after 5 failed attempts for the same email.</li>
+      </ul>
+      <p>Full details: <a href="policies.html">store policies</a>.</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/qa-practice.js"></script>
+</body>
+</html>

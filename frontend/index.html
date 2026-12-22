@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice e-commerce store — ShopQA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="index">
+  <div id="site-header"></div>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero" data-testid="hero">
+      <h1 id="welcome-heading">Welcome to ShopQA</h1>
+      <p>A realistic online store built for practising manual, API, database and automation testing.
+         Browse, add to cart, apply coupons and check out with simulated payments — nothing here is real.</p>
+      <a class="btn" href="products.html" id="shop-now-button" data-testid="shop-now-button">Start shopping</a>
+    </section>
+    <h2 id="categories-heading">Shop by category</h2>
+    <div class="category-tiles" id="category-tiles" data-testid="category-tiles"></div>
+    <h2 id="featured-heading">Top rated</h2>
+    <div class="product-grid" id="featured-products" data-testid="featured-products"></div>
+    <h2 id="discounted-heading">Big discounts</h2>
+    <div class="product-grid" id="discounted-products" data-testid="discounted-products"></div>
+    <h2 id="practice-heading">Practise testing here</h2>
+    <div class="card" id="practice-overview" data-testid="practice-overview">
+      <p>Use this store to practise test design, Selenium/Playwright automation, Postman/API testing and SQL checks.
+         See the <a href="qa-practice.html">QA practice guide</a> for demo accounts, coupons, test payment options
+         and the <a href="docs">API documentation</a>.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
